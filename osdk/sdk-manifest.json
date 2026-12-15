@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-watatsumi-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiWatatsumi",
+  "ontologySha256": "8ae92e813a406c4f0b6bd6766f2078143cc21ff3524776dabcfa1a4bae65f37d",
+  "ontologyMetadataSha256": "0b5f1be1d4777852bfd513becd54225228e44067e0509e6634da38abb8d87fe8",
+  "sdkTreeSha256": "cf3b46a5d4b69401f597bad19e4d4e7be57fcc522a130df05c89caeb360f2679",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "59f5a4289fe286a1e97f3ae7f0608282b3b83b426393aab289f1d2f2d1b51fd1"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "ba185dd854e02e67301b180b4603ca7d0faab475027fae0c42bf496ac36e640e"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "9e30fc1af418809ed27e8db951fa0f85d6aa308f54d3fc60b36e199bda9be30c"
+    },
+    {
+      "path": "sdk/ontology/actions/conductSeaTrial.ts",
+      "sha256": "5419b91b496476de5842a7ed9d7972115b3f080e6484cacd8a05267cb7090fc4"
+    },
+    {
+      "path": "sdk/ontology/actions/initiateHullRingFabrication.ts",
+      "sha256": "345a6accb6c2d3a49773d566c9705b210e8adfb8a58e0c4475524e7b1e7b8ad0"
+    },
+    {
+      "path": "sdk/ontology/actions/issueClassCertification.ts",
+      "sha256": "30fa632bfe1477208788a261af166587b190f482ba97b27bb906531675de213e"
+    },
+    {
+      "path": "sdk/ontology/actions/logWeldInspectionFindings.ts",
+      "sha256": "6597e16089189486fcea3dae659d141fb3c3413b020b4f3dae42fd0e08d8fb6f"
+    },
+    {
+      "path": "sdk/ontology/actions/recordPressureTestResult.ts",
+      "sha256": "8434923410036d85f0ab48aa37a2f12b58ab7550cc1c04aae912e699be783f67"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "a0aa0f959d9788ede0a2d91caf4689ad9446734523db1de3a5c4d785486b0ada"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "25fe5da4da82f04b295259610c32ae63fb9fd86318a95537af94adb5bc299143"
+    },
+    {
+      "path": "sdk/ontology/objects/ClassCertificationBinder.ts",
+      "sha256": "b115790404929a2973d6fbc412fc0a0c273ccca4bb8dc68f83718f0ffc4ea4fd"
+    },
+    {
+      "path": "sdk/ontology/objects/HullSection.ts",
+      "sha256": "47f61ebc5b87d7241a28887ee7e472ff513a9f6088f458c445fc314e1b0974d4"
+    },
+    {
+      "path": "sdk/ontology/objects/PressureTestRecord.ts",
+      "sha256": "3e7dc64535562a1dae2152bf8248b4d34d05f0c5cbb0661a1e6ceccf185fd66e"
+    },
+    {
+      "path": "sdk/ontology/objects/SeaTrialRecord.ts",
+      "sha256": "631ddddc762a598397c944d5682c807d290bb2ed9dd70ae89fbcbe498f93ac02"
+    },
+    {
+      "path": "sdk/ontology/objects/SubmersibleVessel.ts",
+      "sha256": "e492593af7971e74e2513c256237e0b4fcd2bb641b9e88bd160467332a11b991"
+    },
+    {
+      "path": "sdk/ontology/objects/WeldInspectionRecord.ts",
+      "sha256": "2a92968d7da65e91a0b2d04d6b49a158e22c1c130e6d8e9aeed1e94574b248b8"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

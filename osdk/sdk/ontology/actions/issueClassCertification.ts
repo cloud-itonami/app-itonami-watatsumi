@@ -11,17 +11,29 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace issueClassCertification {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    binderVersion: {
-      displayName: 'BinderVersion';
+    binderStatus: {
+      displayName: 'BinderStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    certificationStatus: {
-      displayName: 'CertificationStatus';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    certificationTimestamp: {
+      displayName: 'CertificationTimestamp';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    completedAttestations: {
+      displayName: 'CompletedAttestations';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'integer';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -53,14 +65,20 @@ export namespace issueClassCertification {
       nullable: false;
       type: 'string';
     };
-    issuedAt: {
-      displayName: 'IssuedAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
-    totalAttestations: {
-      displayName: 'TotalAttestations';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    requiredAttestations: {
+      displayName: 'RequiredAttestations';
       multiplicity: false;
       nullable: false;
       type: 'integer';
@@ -80,12 +98,16 @@ export namespace issueClassCertification {
   };
 
   /**
-   * Finalises and issues the certification binder for a submersible vessel class approval.
+   * Finalizes the certification binder and issues class certification when all required attestations are complete.
    */
   export interface Params {
-    readonly binderVersion: ActionParam.PrimitiveType<'string'>;
+    readonly binderStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly certificationStatus: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly certificationTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly completedAttestations: ActionParam.PrimitiveType<'integer'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -97,9 +119,11 @@ export namespace issueClassCertification {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly issuedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly totalAttestations: ActionParam.PrimitiveType<'integer'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly requiredAttestations: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace issueClassCertification {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Finalises and issues the certification binder for a submersible vessel class approval.
+     * Finalizes the certification binder and issues class certification when all required attestations are complete.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: issueClassCertification.Params,
@@ -124,28 +148,31 @@ export namespace issueClassCertification {
 }
 
 /**
- * Finalises and issues the certification binder for a submersible vessel class approval.
+ * Finalizes the certification binder and issues class certification when all required attestations are complete.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} binderVersion
- * @param {ActionParam.PrimitiveType<"string">} certificationStatus
+ * @param {ActionParam.PrimitiveType<"string">} binderStatus
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [certificationTimestamp]
+ * @param {ActionParam.PrimitiveType<"integer">} completedAttestations
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [issuedAt]
- * @param {ActionParam.PrimitiveType<"integer">} totalAttestations
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} requiredAttestations
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface issueClassCertification extends ActionDefinition<issueClassCertification.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'issueClassCertification';
-    description: 'Finalises and issues the certification binder for a submersible vessel class approval.';
+    description: 'Finalizes the certification binder and issues class certification when all required attestations are complete.';
     displayName: 'Issue Class Certification';
     modifiedEntities: {
       ClassCertificationBinder: {

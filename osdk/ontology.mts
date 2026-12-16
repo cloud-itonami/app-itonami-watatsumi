@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-watatsumi under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,7 +128,7 @@ export const objSubmersibleVessel = defineObject({
   apiName: "SubmersibleVessel",
   displayName: "Submersible Vessel",
   pluralDisplayName: "Submersible Vessels",
-  description: "A civilian deep-sea submersible design record covering research, ROV/AUV, or infrastructure inspection platforms.",
+  description: "A civilian deep-sea submersible under construction or certification, bounded by design depth and mission class constraints.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -92,13 +136,17 @@ export const objSubmersibleVessel = defineObject({
     entityId: str(),
     hullDesignation: str(),
     designDepthMeters: int(),
+    missionClass: str(),
     crewCapacity: int(),
     isUnmanned: bool(),
-    commissionedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    constructionPhase: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -108,7 +156,7 @@ export const objHullSection = defineObject({
   apiName: "HullSection",
   displayName: "Hull Section",
   pluralDisplayName: "Hull Sections",
-  description: "A modular ring-section of a submersible pressure hull produced via European shipyard ring-section construction methodology.",
+  description: "A modular ring-section of the submersible pressure hull, fabricated and joined per European shipyard practice.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -117,12 +165,15 @@ export const objHullSection = defineObject({
     sectionIndex: int(),
     ringDiameterMm: int(),
     wallThicknessMm: dbl(),
-    fabricationCompleted: bool(),
-    fabricatedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    fabricationTimestamp: ts(),
+    isJoinCompleted: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -132,43 +183,24 @@ export const objPressureTestRecord = defineObject({
   apiName: "PressureTestRecord",
   displayName: "Pressure Test Record",
   pluralDisplayName: "Pressure Test Records",
-  description: "A recorded hydrostatic or proof pressure test event for a hull section or assembled vessel.",
+  description: "A recorded hyperbaric pressure test event validating hull integrity at or above design depth.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    testDepthEquivalentM: int(),
+    testDepthMeters: int(),
     holdDurationSeconds: int(),
-    passResult: bool(),
-    conductedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objWeldInspectionRecord = defineObject({
-  apiName: "WeldInspectionRecord",
-  displayName: "Weld Inspection Record",
-  pluralDisplayName: "Weld Inspection Records",
-  description: "A non-destructive or destructive weld inspection event on a hull section join.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    inspectionMethod: str(),
-    defectCount: int(),
-    acceptanceCriteriaMet: bool(),
-    inspectedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    maxResidualDeformationMm: dbl(),
+    isPass: bool(),
+    testTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -178,20 +210,24 @@ export const objSeaTrialRecord = defineObject({
   apiName: "SeaTrialRecord",
   displayName: "Sea Trial Record",
   pluralDisplayName: "Sea Trial Records",
-  description: "An in-water sea trial event validating vessel performance, systems integration, and acoustic emission constraints.",
+  description: "A recorded sea trial event validating propulsion, navigation, and acoustic-emission constraints in open water.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     trialDepthMeters: int(),
-    trialDurationHours: dbl(),
-    allSystemsNominal: bool(),
-    concludedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    totalDistanceKm: dbl(),
+    acousticEmissionDb: dbl(),
+    isPass: bool(),
+    trialTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -201,27 +237,56 @@ export const objClassCertificationBinder = defineObject({
   apiName: "ClassCertificationBinder",
   displayName: "Class Certification Binder",
   pluralDisplayName: "Class Certification Binders",
-  description: "The consolidated certification binder aggregating attestations, test records, and inspection results for a submersible class approval.",
+  description: "The certification binder aggregating all attestations required for class certification of a submersible vessel.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    binderVersion: str(),
-    certificationStatus: str(),
-    totalAttestations: int(),
-    issuedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    binderStatus: str(),
+    requiredAttestations: int(),
+    completedAttestations: int(),
+    certificationTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkVesselContainsSection = defineLink({
-  apiName: "vesselContainsSection",
+export const objWeldInspectionRecord = defineObject({
+  apiName: "WeldInspectionRecord",
+  displayName: "Weld Inspection Record",
+  pluralDisplayName: "Weld Inspection Records",
+  description: "A recorded non-destructive or destructive weld inspection event on a hull section joint.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    inspectionMethod: str(),
+    defectCount: int(),
+    isPass: bool(),
+    inspectionTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkVesselContainsHullSection = defineLink({
+  apiName: "vesselContainsHullSection",
   one: {
     object: objSubmersibleVessel,
     metadata: {
@@ -243,69 +308,69 @@ export const linkVesselContainsSection = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkSectionTestedByPressureRecord = defineLink({
-  apiName: "sectionTestedByPressureRecord",
+export const linkHullSectionHasPressureTest = defineLink({
+  apiName: "hullSectionHasPressureTest",
   one: {
     object: objHullSection,
     metadata: {
-      apiName: "pressureTestRecords",
-      displayName: "pressureTestRecords",
-      pluralDisplayName: "pressureTestRecords",
+      apiName: "pressureTests",
+      displayName: "pressureTests",
+      pluralDisplayName: "pressureTests",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objPressureTestRecord,
     metadata: {
-      apiName: "testedSection",
-      displayName: "testedSection",
-      pluralDisplayName: "testedSection",
+      apiName: "parentSection",
+      displayName: "parentSection",
+      pluralDisplayName: "parentSection",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkSectionInspectedByWeldRecord = defineLink({
-  apiName: "sectionInspectedByWeldRecord",
+export const linkHullSectionHasWeldInspection = defineLink({
+  apiName: "hullSectionHasWeldInspection",
   one: {
     object: objHullSection,
     metadata: {
-      apiName: "weldInspectionRecords",
-      displayName: "weldInspectionRecords",
-      pluralDisplayName: "weldInspectionRecords",
+      apiName: "weldInspections",
+      displayName: "weldInspections",
+      pluralDisplayName: "weldInspections",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objWeldInspectionRecord,
     metadata: {
-      apiName: "inspectedSection",
-      displayName: "inspectedSection",
-      pluralDisplayName: "inspectedSection",
+      apiName: "parentSection",
+      displayName: "parentSection",
+      pluralDisplayName: "parentSection",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkVesselTrialedBySeaRecord = defineLink({
-  apiName: "vesselTrialedBySeaRecord",
+export const linkVesselUndergoesSeaTrial = defineLink({
+  apiName: "vesselUndergoesSeaTrial",
   one: {
     object: objSubmersibleVessel,
     metadata: {
-      apiName: "seaTrialRecords",
-      displayName: "seaTrialRecords",
-      pluralDisplayName: "seaTrialRecords",
+      apiName: "seaTrials",
+      displayName: "seaTrials",
+      pluralDisplayName: "seaTrials",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objSeaTrialRecord,
     metadata: {
-      apiName: "trialedVessel",
-      displayName: "trialedVessel",
-      pluralDisplayName: "trialedVessel",
+      apiName: "parentVessel",
+      displayName: "parentVessel",
+      pluralDisplayName: "parentVessel",
       visibility: "NORMAL",
     },
   },
@@ -326,20 +391,66 @@ export const linkVesselCertifiedByBinder = defineLink({
   toMany: {
     object: objClassCertificationBinder,
     metadata: {
-      apiName: "certifiedVessel",
-      displayName: "certifiedVessel",
-      pluralDisplayName: "certifiedVessel",
+      apiName: "parentVessel",
+      displayName: "parentVessel",
+      pluralDisplayName: "parentVessel",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "watatsumiSubmersibleManufacturingToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "watatsumiSubmersibleManufacturingGovernedRecords",
+      displayName: "watatsumiSubmersibleManufacturingGovernedRecords",
+      pluralDisplayName: "watatsumiSubmersibleManufacturingGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSubmersibleVessel,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "watatsumiSubmersibleManufacturingToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "watatsumiSubmersibleManufacturingDomainItems",
+      displayName: "watatsumiSubmersibleManufacturingDomainItems",
+      pluralDisplayName: "watatsumiSubmersibleManufacturingDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSubmersibleVessel,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionInitiateHullRingFabrication = defineCreateObjectAction({
   objectType: objHullSection,
   apiName: "initiate-hull-ring-fabrication",
   displayName: "Initiate Hull Ring Fabrication",
-  description: "Creates a new hull section record and transitions fabrication state to in-progress.",
+  description: "Creates a new hull section record and initiates the ring fabrication state machine for a given vessel.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -358,13 +469,13 @@ export const actionRecordPressureTestResult = defineCreateObjectAction({
   objectType: objPressureTestRecord,
   apiName: "record-pressure-test-result",
   displayName: "Record Pressure Test Result",
-  description: "Logs a completed pressure test event with depth, hold duration, and pass/fail outcome.",
+  description: "Logs the outcome of a hyperbaric pressure test against a hull section, recording depth, hold duration, and pass/fail status.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    testDepthEquivalentM: reqInt(),
+    testDepthMeters: reqInt(),
     holdDurationSeconds: reqInt(),
-    passResult: reqBool(),
+    maxResidualDeformationMm: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -377,13 +488,13 @@ export const actionLogWeldInspectionFindings = defineCreateObjectAction({
   objectType: objWeldInspectionRecord,
   apiName: "log-weld-inspection-findings",
   displayName: "Log Weld Inspection Findings",
-  description: "Records NDT or destructive inspection results including defect count and acceptance criteria evaluation.",
+  description: "Records non-destructive or destructive inspection findings on a hull section weld joint.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     inspectionMethod: reqStr(),
     defectCount: reqInt(),
-    acceptanceCriteriaMet: reqBool(),
+    isPass: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -396,13 +507,13 @@ export const actionConductSeaTrial = defineCreateObjectAction({
   objectType: objSeaTrialRecord,
   apiName: "conduct-sea-trial",
   displayName: "Conduct Sea Trial",
-  description: "Initiates and tracks an in-water sea trial event for a submersible vessel.",
+  description: "Initiates and records a sea trial event for a submersible vessel, capturing depth, distance, and acoustic emission data.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     trialDepthMeters: reqInt(),
-    trialDurationHours: reqDbl(),
-    allSystemsNominal: reqBool(),
+    totalDistanceKm: reqDbl(),
+    acousticEmissionDb: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -415,13 +526,13 @@ export const actionIssueClassCertification = defineCreateObjectAction({
   objectType: objClassCertificationBinder,
   apiName: "issue-class-certification",
   displayName: "Issue Class Certification",
-  description: "Finalises and issues the certification binder for a submersible vessel class approval.",
+  description: "Finalizes the certification binder and issues class certification when all required attestations are complete.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    binderVersion: reqStr(),
-    certificationStatus: reqStr(),
-    totalAttestations: reqInt(),
+    binderStatus: reqStr(),
+    requiredAttestations: reqInt(),
+    completedAttestations: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

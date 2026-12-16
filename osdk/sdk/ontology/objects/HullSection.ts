@@ -19,13 +19,16 @@ import type {
 
 export namespace HullSection {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'fabricatedAt'
-    | 'fabricationCompleted'
+    | 'fabricationTimestamp'
     | 'governanceStatus'
+    | 'isJoinCompleted'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'ringDiameterMm'
     | 'sectionIndex'
     | 'updatedAt'
@@ -34,11 +37,17 @@ export namespace HullSection {
 
   export interface Links {
     readonly parentVessel: $SingleLinkAccessor<SubmersibleVessel>;
-    readonly pressureTestRecords: PressureTestRecord.ObjectSet;
-    readonly weldInspectionRecords: WeldInspectionRecord.ObjectSet;
+    readonly pressureTests: PressureTestRecord.ObjectSet;
+    readonly weldInspections: WeldInspectionRecord.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -66,21 +75,33 @@ export namespace HullSection {
     /**
      *   property status: active
      *
-     *   display name: 'FabricatedAt'
+     *   display name: 'FabricationTimestamp'
      */
-    readonly fabricatedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'FabricationCompleted'
-     */
-    readonly fabricationCompleted: $PropType['boolean'] | undefined;
+    readonly fabricationTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsJoinCompleted'
+     */
+    readonly isJoinCompleted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +162,7 @@ export interface HullSection extends $ObjectTypeDefinition {
     strictProps: HullSection.StrictProps;
     requiredProps: 'entityId';
     apiName: 'HullSection';
-    description: 'A modular ring-section of a submersible pressure hull produced via European shipyard ring-section construction methodology.';
+    description: 'A modular ring-section of the submersible pressure hull, fabricated and joined per European shipyard practice.';
     displayName: 'Hull Section';
     icon: {
       type: 'blueprint';
@@ -150,20 +171,26 @@ export interface HullSection extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       parentVessel: $ObjectMetadata.Link<SubmersibleVessel, false>;
-      pressureTestRecords: $ObjectMetadata.Link<PressureTestRecord, true>;
-      weldInspectionRecords: $ObjectMetadata.Link<WeldInspectionRecord, true>;
+      pressureTests: $ObjectMetadata.Link<PressureTestRecord, true>;
+      weldInspections: $ObjectMetadata.Link<WeldInspectionRecord, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,21 +218,33 @@ export interface HullSection extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FabricatedAt'
+       *   display name: 'FabricationTimestamp'
        */
-      fabricatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FabricationCompleted'
-       */
-      fabricationCompleted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      fabricationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsJoinCompleted'
+       */
+      isJoinCompleted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

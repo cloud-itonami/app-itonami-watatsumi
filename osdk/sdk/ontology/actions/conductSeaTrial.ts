@@ -11,17 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace conductSeaTrial {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    allSystemsNominal: {
-      displayName: 'AllSystemsNominal';
+    acousticEmissionDb: {
+      displayName: 'AcousticEmissionDb';
       multiplicity: false;
       nullable: false;
-      type: 'boolean';
+      type: 'double';
     };
-    concludedAt: {
-      displayName: 'ConcludedAt';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -53,17 +53,41 @@ export namespace conductSeaTrial {
       nullable: false;
       type: 'string';
     };
+    isPass: {
+      displayName: 'IsPass';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    totalDistanceKm: {
+      displayName: 'TotalDistanceKm';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
     trialDepthMeters: {
       displayName: 'TrialDepthMeters';
       multiplicity: false;
       nullable: false;
       type: 'integer';
     };
-    trialDurationHours: {
-      displayName: 'TrialDurationHours';
+    trialTimestamp: {
+      displayName: 'TrialTimestamp';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,12 +104,12 @@ export namespace conductSeaTrial {
   };
 
   /**
-   * Initiates and tracks an in-water sea trial event for a submersible vessel.
+   * Initiates and records a sea trial event for a submersible vessel, capturing depth, distance, and acoustic emission data.
    */
   export interface Params {
-    readonly allSystemsNominal: ActionParam.PrimitiveType<'boolean'>;
+    readonly acousticEmissionDb: ActionParam.PrimitiveType<'double'>;
 
-    readonly concludedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -97,9 +121,17 @@ export namespace conductSeaTrial {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly isPass?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly totalDistanceKm: ActionParam.PrimitiveType<'double'>;
+
     readonly trialDepthMeters: ActionParam.PrimitiveType<'integer'>;
 
-    readonly trialDurationHours: ActionParam.PrimitiveType<'double'>;
+    readonly trialTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace conductSeaTrial {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Initiates and tracks an in-water sea trial event for a submersible vessel.
+     * Initiates and records a sea trial event for a submersible vessel, capturing depth, distance, and acoustic emission data.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: conductSeaTrial.Params,
@@ -124,28 +156,32 @@ export namespace conductSeaTrial {
 }
 
 /**
- * Initiates and tracks an in-water sea trial event for a submersible vessel.
+ * Initiates and records a sea trial event for a submersible vessel, capturing depth, distance, and acoustic emission data.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"boolean">} allSystemsNominal
- * @param {ActionParam.PrimitiveType<"timestamp">} [concludedAt]
+ * @param {ActionParam.PrimitiveType<"double">} acousticEmissionDb
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} [isPass]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} totalDistanceKm
  * @param {ActionParam.PrimitiveType<"integer">} trialDepthMeters
- * @param {ActionParam.PrimitiveType<"double">} trialDurationHours
+ * @param {ActionParam.PrimitiveType<"timestamp">} [trialTimestamp]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface conductSeaTrial extends ActionDefinition<conductSeaTrial.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'conductSeaTrial';
-    description: 'Initiates and tracks an in-water sea trial event for a submersible vessel.';
+    description: 'Initiates and records a sea trial event for a submersible vessel, capturing depth, distance, and acoustic emission data.';
     displayName: 'Conduct Sea Trial';
     modifiedEntities: {
       SeaTrialRecord: {

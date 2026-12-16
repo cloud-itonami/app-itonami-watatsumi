@@ -11,11 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace logWeldInspectionFindings {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    acceptanceCriteriaMet: {
-      displayName: 'AcceptanceCriteriaMet';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'boolean';
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -53,16 +53,34 @@ export namespace logWeldInspectionFindings {
       nullable: false;
       type: 'string';
     };
-    inspectedAt: {
-      displayName: 'InspectedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
     inspectionMethod: {
       displayName: 'InspectionMethod';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    inspectionTimestamp: {
+      displayName: 'InspectionTimestamp';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    isPass: {
+      displayName: 'IsPass';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -80,10 +98,10 @@ export namespace logWeldInspectionFindings {
   };
 
   /**
-   * Records NDT or destructive inspection results including defect count and acceptance criteria evaluation.
+   * Records non-destructive or destructive inspection findings on a hull section weld joint.
    */
   export interface Params {
-    readonly acceptanceCriteriaMet: ActionParam.PrimitiveType<'boolean'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -97,9 +115,15 @@ export namespace logWeldInspectionFindings {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly inspectedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
     readonly inspectionMethod: ActionParam.PrimitiveType<'string'>;
+
+    readonly inspectionTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly isPass: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace logWeldInspectionFindings {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records NDT or destructive inspection results including defect count and acceptance criteria evaluation.
+     * Records non-destructive or destructive inspection findings on a hull section weld joint.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: logWeldInspectionFindings.Params,
@@ -124,28 +148,31 @@ export namespace logWeldInspectionFindings {
 }
 
 /**
- * Records NDT or destructive inspection results including defect count and acceptance criteria evaluation.
+ * Records non-destructive or destructive inspection findings on a hull section weld joint.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"boolean">} acceptanceCriteriaMet
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"integer">} defectCount
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [inspectedAt]
  * @param {ActionParam.PrimitiveType<"string">} inspectionMethod
+ * @param {ActionParam.PrimitiveType<"timestamp">} [inspectionTimestamp]
+ * @param {ActionParam.PrimitiveType<"boolean">} isPass
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface logWeldInspectionFindings extends ActionDefinition<logWeldInspectionFindings.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'logWeldInspectionFindings';
-    description: 'Records NDT or destructive inspection results including defect count and acceptance criteria evaluation.';
+    description: 'Records non-destructive or destructive inspection findings on a hull section weld joint.';
     displayName: 'Log Weld Inspection Findings';
     modifiedEntities: {
       WeldInspectionRecord: {

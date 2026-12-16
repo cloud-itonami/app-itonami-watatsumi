@@ -12,7 +12,9 @@ export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
   ClassCertificationBinder,
+  RepositoryAnchor,
   HullSection,
+  SekaiShushuDomain,
   PressureTestRecord,
   SeaTrialRecord,
   SubmersibleVessel,

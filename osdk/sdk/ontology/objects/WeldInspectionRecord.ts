@@ -17,29 +17,32 @@ import type {
 
 export namespace WeldInspectionRecord {
   export type PropertyKeys =
-    | 'acceptanceCriteriaMet'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'defectCount'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'inspectedAt'
     | 'inspectionMethod'
+    | 'inspectionTimestamp'
+    | 'isPass'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly inspectedSection: $SingleLinkAccessor<HullSection>;
+    readonly parentSection: $SingleLinkAccessor<HullSection>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AcceptanceCriteriaMet'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly acceptanceCriteriaMet: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +82,33 @@ export namespace WeldInspectionRecord {
     /**
      *   property status: active
      *
-     *   display name: 'InspectedAt'
-     */
-    readonly inspectedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'InspectionMethod'
      */
     readonly inspectionMethod: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'InspectionTimestamp'
+     */
+    readonly inspectionTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsPass'
+     */
+    readonly isPass: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface WeldInspectionRecord extends $ObjectTypeDefinition {
     strictProps: WeldInspectionRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'WeldInspectionRecord';
-    description: 'A non-destructive or destructive weld inspection event on a hull section join.';
+    description: 'A recorded non-destructive or destructive weld inspection event on a hull section joint.';
     displayName: 'Weld Inspection Record';
     icon: {
       type: 'blueprint';
@@ -139,13 +160,13 @@ export interface WeldInspectionRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      inspectedSection: $ObjectMetadata.Link<HullSection, false>;
+      parentSection: $ObjectMetadata.Link<HullSection, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,9 +175,9 @@ export interface WeldInspectionRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AcceptanceCriteriaMet'
+       *   display name: 'CanonicalTargetId'
        */
-      acceptanceCriteriaMet: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +217,33 @@ export interface WeldInspectionRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InspectedAt'
-       */
-      inspectedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'InspectionMethod'
        */
       inspectionMethod: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'InspectionTimestamp'
+       */
+      inspectionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsPass'
+       */
+      isPass: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

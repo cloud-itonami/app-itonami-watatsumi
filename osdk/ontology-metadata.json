@@ -2,7 +2,7 @@
   "actionTypes": {
     "conduct-sea-trial": {
       "apiName": "conduct-sea-trial",
-      "description": "Initiates and tracks an in-water sea trial event for a submersible vessel.",
+      "description": "Initiates and records a sea trial event for a submersible vessel, capturing depth, distance, and acoustic emission data.",
       "displayName": "Conduct Sea Trial",
       "operations": [
         {
@@ -11,21 +11,21 @@
         }
       ],
       "parameters": {
-        "allSystemsNominal": {
+        "acousticEmissionDb": {
           "dataType": {
-            "type": "boolean"
+            "type": "double"
           },
           "description": "",
-          "displayName": "AllSystemsNominal",
+          "displayName": "AcousticEmissionDb",
           "required": true,
           "typeClasses": []
         },
-        "concludedAt": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ConcludedAt",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -118,6 +118,42 @@
             }
           }
         },
+        "isPass": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsPass",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "totalDistanceKm": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "TotalDistanceKm",
+          "required": true,
+          "typeClasses": []
+        },
         "trialDepthMeters": {
           "dataType": {
             "type": "integer"
@@ -127,13 +163,13 @@
           "required": true,
           "typeClasses": []
         },
-        "trialDurationHours": {
+        "trialTimestamp": {
           "dataType": {
-            "type": "double"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "TrialDurationHours",
-          "required": true,
+          "displayName": "TrialTimestamp",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -160,7 +196,7 @@
     },
     "initiate-hull-ring-fabrication": {
       "apiName": "initiate-hull-ring-fabrication",
-      "description": "Creates a new hull section record and transitions fabrication state to in-progress.",
+      "description": "Creates a new hull section record and initiates the ring fabrication state machine for a given vessel.",
       "displayName": "Initiate Hull Ring Fabrication",
       "operations": [
         {
@@ -169,6 +205,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -223,21 +268,12 @@
             }
           }
         },
-        "fabricatedAt": {
+        "fabricationTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "FabricatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "fabricationCompleted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "FabricationCompleted",
+          "displayName": "FabricationTimestamp",
           "required": false,
           "typeClasses": []
         },
@@ -275,6 +311,33 @@
               }
             }
           }
+        },
+        "isJoinCompleted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsJoinCompleted",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
         },
         "ringDiameterMm": {
           "dataType": {
@@ -327,7 +390,7 @@
     },
     "issue-class-certification": {
       "apiName": "issue-class-certification",
-      "description": "Finalises and issues the certification binder for a submersible vessel class approval.",
+      "description": "Finalizes the certification binder and issues class certification when all required attestations are complete.",
       "displayName": "Issue Class Certification",
       "operations": [
         {
@@ -336,21 +399,39 @@
         }
       ],
       "parameters": {
-        "binderVersion": {
+        "binderStatus": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BinderVersion",
+          "displayName": "BinderStatus",
           "required": true,
           "typeClasses": []
         },
-        "certificationStatus": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CertificationStatus",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "certificationTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CertificationTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "completedAttestations": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "CompletedAttestations",
           "required": true,
           "typeClasses": []
         },
@@ -443,21 +524,30 @@
             }
           }
         },
-        "issuedAt": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IssuedAt",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "totalAttestations": {
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "requiredAttestations": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "TotalAttestations",
+          "displayName": "RequiredAttestations",
           "required": true,
           "typeClasses": []
         },
@@ -485,7 +575,7 @@
     },
     "log-weld-inspection-findings": {
       "apiName": "log-weld-inspection-findings",
-      "description": "Records NDT or destructive inspection results including defect count and acceptance criteria evaluation.",
+      "description": "Records non-destructive or destructive inspection findings on a hull section weld joint.",
       "displayName": "Log Weld Inspection Findings",
       "operations": [
         {
@@ -494,13 +584,13 @@
         }
       ],
       "parameters": {
-        "acceptanceCriteriaMet": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "AcceptanceCriteriaMet",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -601,15 +691,6 @@
             }
           }
         },
-        "inspectedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "InspectedAt",
-          "required": false,
-          "typeClasses": []
-        },
         "inspectionMethod": {
           "dataType": {
             "type": "string"
@@ -617,6 +698,42 @@
           "description": "",
           "displayName": "InspectionMethod",
           "required": true,
+          "typeClasses": []
+        },
+        "inspectionTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "InspectionTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "isPass": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsPass",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -643,7 +760,7 @@
     },
     "record-pressure-test-result": {
       "apiName": "record-pressure-test-result",
-      "description": "Logs a completed pressure test event with depth, hold duration, and pass/fail outcome.",
+      "description": "Logs the outcome of a hyperbaric pressure test against a hull section, recording depth, hold duration, and pass/fail status.",
       "displayName": "Record Pressure Test Result",
       "operations": [
         {
@@ -652,12 +769,12 @@
         }
       ],
       "parameters": {
-        "conductedAt": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ConductedAt",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -759,22 +876,58 @@
           "required": true,
           "typeClasses": []
         },
-        "passResult": {
+        "isPass": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "PassResult",
+          "displayName": "IsPass",
+          "required": false,
+          "typeClasses": []
+        },
+        "maxResidualDeformationMm": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "MaxResidualDeformationMm",
           "required": true,
           "typeClasses": []
         },
-        "testDepthEquivalentM": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "testDepthMeters": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "TestDepthEquivalentM",
+          "displayName": "TestDepthMeters",
           "required": true,
+          "typeClasses": []
+        },
+        "testTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "TestTimestamp",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -802,117 +955,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-watatsumi under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "ClassCertificationBinder": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -921,9 +1066,9 @@
       },
       "linkTypes": [
         {
-          "apiName": "certifiedVessel",
+          "apiName": "parentVessel",
           "cardinality": "ONE",
-          "displayName": "certifiedVessel",
+          "displayName": "parentVessel",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.SubmersibleVessel.vessel-certified-by-binder.ClassCertificationBinder",
           "objectTypeApiName": "SubmersibleVessel",
@@ -934,7 +1079,7 @@
         "aliases": [],
         "apiName": "ClassCertificationBinder",
         "datasources": [],
-        "description": "The consolidated certification binder aggregating attestations, test records, and inspection results for a submersible class approval.",
+        "description": "The certification binder aggregating all attestations required for class certification of a submersible vessel.",
         "displayName": "Class Certification Binder",
         "icon": {
           "color": "#2D72D2",
@@ -944,24 +1089,48 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "binderVersion": {
+          "binderStatus": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BinderVersion",
-            "rid": "ri.ClassCertificationBinder.binderVersion",
+            "displayName": "BinderStatus",
+            "rid": "ri.ClassCertificationBinder.binderStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "certificationStatus": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CertificationStatus",
-            "rid": "ri.ClassCertificationBinder.certificationStatus",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ClassCertificationBinder.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "certificationTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CertificationTimestamp",
+            "rid": "ri.ClassCertificationBinder.certificationTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "completedAttestations": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "CompletedAttestations",
+            "rid": "ri.ClassCertificationBinder.completedAttestations",
             "status": {
               "type": "active"
             },
@@ -1028,24 +1197,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "issuedAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "IssuedAt",
-            "rid": "ri.ClassCertificationBinder.issuedAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ClassCertificationBinder.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "totalAttestations": {
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ClassCertificationBinder.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "requiredAttestations": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "TotalAttestations",
-            "rid": "ri.ClassCertificationBinder.totalAttestations",
+            "displayName": "RequiredAttestations",
+            "rid": "ri.ClassCertificationBinder.requiredAttestations",
             "status": {
               "type": "active"
             },
@@ -1086,7 +1267,7 @@
     "HullSection": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1099,23 +1280,23 @@
           "cardinality": "ONE",
           "displayName": "parentVessel",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SubmersibleVessel.vessel-contains-section.HullSection",
+          "linkTypeRid": "ri.SubmersibleVessel.vessel-contains-hull-section.HullSection",
           "objectTypeApiName": "SubmersibleVessel",
           "status": "ACTIVE"
         },
         {
-          "apiName": "pressureTestRecords",
+          "apiName": "pressureTests",
           "cardinality": "MANY",
-          "displayName": "pressureTestRecords",
-          "linkTypeRid": "ri.HullSection.section-tested-by-pressure-record.PressureTestRecord",
+          "displayName": "pressureTests",
+          "linkTypeRid": "ri.HullSection.hull-section-has-pressure-test.PressureTestRecord",
           "objectTypeApiName": "PressureTestRecord",
           "status": "ACTIVE"
         },
         {
-          "apiName": "weldInspectionRecords",
+          "apiName": "weldInspections",
           "cardinality": "MANY",
-          "displayName": "weldInspectionRecords",
-          "linkTypeRid": "ri.HullSection.section-inspected-by-weld-record.WeldInspectionRecord",
+          "displayName": "weldInspections",
+          "linkTypeRid": "ri.HullSection.hull-section-has-weld-inspection.WeldInspectionRecord",
           "objectTypeApiName": "WeldInspectionRecord",
           "status": "ACTIVE"
         }
@@ -1124,7 +1305,7 @@
         "aliases": [],
         "apiName": "HullSection",
         "datasources": [],
-        "description": "A modular ring-section of a submersible pressure hull produced via European shipyard ring-section construction methodology.",
+        "description": "A modular ring-section of the submersible pressure hull, fabricated and joined per European shipyard practice.",
         "displayName": "Hull Section",
         "icon": {
           "color": "#2D72D2",
@@ -1134,6 +1315,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.HullSection.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1182,24 +1375,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fabricatedAt": {
+          "fabricationTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "FabricatedAt",
-            "rid": "ri.HullSection.fabricatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "fabricationCompleted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "FabricationCompleted",
-            "rid": "ri.HullSection.fabricationCompleted",
+            "displayName": "FabricationTimestamp",
+            "rid": "ri.HullSection.fabricationTimestamp",
             "status": {
               "type": "active"
             },
@@ -1212,6 +1393,42 @@
             },
             "displayName": "GovernanceStatus",
             "rid": "ri.HullSection.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isJoinCompleted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsJoinCompleted",
+            "rid": "ri.HullSection.isJoinCompleted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.HullSection.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.HullSection.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1288,7 +1505,7 @@
     "PressureTestRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1297,11 +1514,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "testedSection",
+          "apiName": "parentSection",
           "cardinality": "ONE",
-          "displayName": "testedSection",
+          "displayName": "parentSection",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.HullSection.section-tested-by-pressure-record.PressureTestRecord",
+          "linkTypeRid": "ri.HullSection.hull-section-has-pressure-test.PressureTestRecord",
           "objectTypeApiName": "HullSection",
           "status": "ACTIVE"
         }
@@ -1310,7 +1527,7 @@
         "aliases": [],
         "apiName": "PressureTestRecord",
         "datasources": [],
-        "description": "A recorded hydrostatic or proof pressure test event for a hull section or assembled vessel.",
+        "description": "A recorded hyperbaric pressure test event validating hull integrity at or above design depth.",
         "displayName": "Pressure Test Record",
         "icon": {
           "color": "#2D72D2",
@@ -1320,12 +1537,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "conductedAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "ConductedAt",
-            "rid": "ri.PressureTestRecord.conductedAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PressureTestRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1404,24 +1621,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "passResult": {
+          "isPass": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "PassResult",
-            "rid": "ri.PressureTestRecord.passResult",
+            "displayName": "IsPass",
+            "rid": "ri.PressureTestRecord.isPass",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "testDepthEquivalentM": {
+          "maxResidualDeformationMm": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "MaxResidualDeformationMm",
+            "rid": "ri.PressureTestRecord.maxResidualDeformationMm",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PressureTestRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PressureTestRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "testDepthMeters": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "TestDepthEquivalentM",
-            "rid": "ri.PressureTestRecord.testDepthEquivalentM",
+            "displayName": "TestDepthMeters",
+            "rid": "ri.PressureTestRecord.testDepthMeters",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "testTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "TestTimestamp",
+            "rid": "ri.PressureTestRecord.testTimestamp",
             "status": {
               "type": "active"
             },
@@ -1462,7 +1727,7 @@
     "SeaTrialRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1471,11 +1736,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "trialedVessel",
+          "apiName": "parentVessel",
           "cardinality": "ONE",
-          "displayName": "trialedVessel",
+          "displayName": "parentVessel",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SubmersibleVessel.vessel-trialed-by-sea-record.SeaTrialRecord",
+          "linkTypeRid": "ri.SubmersibleVessel.vessel-undergoes-sea-trial.SeaTrialRecord",
           "objectTypeApiName": "SubmersibleVessel",
           "status": "ACTIVE"
         }
@@ -1484,7 +1749,7 @@
         "aliases": [],
         "apiName": "SeaTrialRecord",
         "datasources": [],
-        "description": "An in-water sea trial event validating vessel performance, systems integration, and acoustic emission constraints.",
+        "description": "A recorded sea trial event validating propulsion, navigation, and acoustic-emission constraints in open water.",
         "displayName": "Sea Trial Record",
         "icon": {
           "color": "#2D72D2",
@@ -1494,24 +1759,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "allSystemsNominal": {
+          "acousticEmissionDb": {
             "dataType": {
-              "type": "boolean"
+              "type": "double"
             },
-            "displayName": "AllSystemsNominal",
-            "rid": "ri.SeaTrialRecord.allSystemsNominal",
+            "displayName": "AcousticEmissionDb",
+            "rid": "ri.SeaTrialRecord.acousticEmissionDb",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "concludedAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "ConcludedAt",
-            "rid": "ri.SeaTrialRecord.concludedAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SeaTrialRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1578,6 +1843,54 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isPass": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsPass",
+            "rid": "ri.SeaTrialRecord.isPass",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SeaTrialRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SeaTrialRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "totalDistanceKm": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "TotalDistanceKm",
+            "rid": "ri.SeaTrialRecord.totalDistanceKm",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "trialDepthMeters": {
             "dataType": {
               "type": "integer"
@@ -1590,12 +1903,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "trialDurationHours": {
+          "trialTimestamp": {
             "dataType": {
-              "type": "double"
+              "type": "timestamp"
             },
-            "displayName": "TrialDurationHours",
-            "rid": "ri.SeaTrialRecord.trialDurationHours",
+            "displayName": "TrialTimestamp",
+            "rid": "ri.SeaTrialRecord.trialTimestamp",
             "status": {
               "type": "active"
             },
@@ -1636,7 +1949,7 @@
     "SubmersibleVessel": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1648,15 +1961,15 @@
           "apiName": "hullSections",
           "cardinality": "MANY",
           "displayName": "hullSections",
-          "linkTypeRid": "ri.SubmersibleVessel.vessel-contains-section.HullSection",
+          "linkTypeRid": "ri.SubmersibleVessel.vessel-contains-hull-section.HullSection",
           "objectTypeApiName": "HullSection",
           "status": "ACTIVE"
         },
         {
-          "apiName": "seaTrialRecords",
+          "apiName": "seaTrials",
           "cardinality": "MANY",
-          "displayName": "seaTrialRecords",
-          "linkTypeRid": "ri.SubmersibleVessel.vessel-trialed-by-sea-record.SeaTrialRecord",
+          "displayName": "seaTrials",
+          "linkTypeRid": "ri.SubmersibleVessel.vessel-undergoes-sea-trial.SeaTrialRecord",
           "objectTypeApiName": "SeaTrialRecord",
           "status": "ACTIVE"
         },
@@ -1667,13 +1980,31 @@
           "linkTypeRid": "ri.SubmersibleVessel.vessel-certified-by-binder.ClassCertificationBinder",
           "objectTypeApiName": "ClassCertificationBinder",
           "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.watatsumi-submersible-manufacturing-to-repository-anchor.SubmersibleVessel",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.watatsumi-submersible-manufacturing-to-canonical-parent.SubmersibleVessel",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
+          "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
         "apiName": "SubmersibleVessel",
         "datasources": [],
-        "description": "A civilian deep-sea submersible design record covering research, ROV/AUV, or infrastructure inspection platforms.",
+        "description": "A civilian deep-sea submersible under construction or certification, bounded by design depth and mission class constraints.",
         "displayName": "Submersible Vessel",
         "icon": {
           "color": "#2D72D2",
@@ -1683,12 +2014,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "commissionedAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CommissionedAt",
-            "rid": "ri.SubmersibleVessel.commissionedAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SubmersibleVessel.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "constructionPhase": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ConstructionPhase",
+            "rid": "ri.SubmersibleVessel.constructionPhase",
             "status": {
               "type": "active"
             },
@@ -1803,6 +2146,42 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "missionClass": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "MissionClass",
+            "rid": "ri.SubmersibleVessel.missionClass",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SubmersibleVessel.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SubmersibleVessel.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1837,7 +2216,7 @@
     "WeldInspectionRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1846,11 +2225,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "inspectedSection",
+          "apiName": "parentSection",
           "cardinality": "ONE",
-          "displayName": "inspectedSection",
+          "displayName": "parentSection",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.HullSection.section-inspected-by-weld-record.WeldInspectionRecord",
+          "linkTypeRid": "ri.HullSection.hull-section-has-weld-inspection.WeldInspectionRecord",
           "objectTypeApiName": "HullSection",
           "status": "ACTIVE"
         }
@@ -1859,7 +2238,7 @@
         "aliases": [],
         "apiName": "WeldInspectionRecord",
         "datasources": [],
-        "description": "A non-destructive or destructive weld inspection event on a hull section join.",
+        "description": "A recorded non-destructive or destructive weld inspection event on a hull section joint.",
         "displayName": "Weld Inspection Record",
         "icon": {
           "color": "#2D72D2",
@@ -1869,12 +2248,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "acceptanceCriteriaMet": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "AcceptanceCriteriaMet",
-            "rid": "ri.WeldInspectionRecord.acceptanceCriteriaMet",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.WeldInspectionRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1953,24 +2332,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "inspectedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "InspectedAt",
-            "rid": "ri.WeldInspectionRecord.inspectedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "inspectionMethod": {
             "dataType": {
               "type": "string"
             },
             "displayName": "InspectionMethod",
             "rid": "ri.WeldInspectionRecord.inspectionMethod",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "inspectionTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "InspectionTimestamp",
+            "rid": "ri.WeldInspectionRecord.inspectionTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isPass": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsPass",
+            "rid": "ri.WeldInspectionRecord.isPass",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.WeldInspectionRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.WeldInspectionRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2007,54 +2422,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "watatsumiSubmersibleManufacturingGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "watatsumiSubmersibleManufacturingGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.watatsumi-submersible-manufacturing-to-repository-anchor.SubmersibleVessel",
+          "objectTypeApiName": "SubmersibleVessel",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "watatsumiSubmersibleManufacturingDomainItems",
+          "cardinality": "MANY",
+          "displayName": "watatsumiSubmersibleManufacturingDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.watatsumi-submersible-manufacturing-to-canonical-parent.SubmersibleVessel",
+          "objectTypeApiName": "SubmersibleVessel",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiWatatsumi",
-    "description": "Civilian deep-sea submersible manufacturing orchestrator ontology modelling ring-section construction, certification, and trial workflows for research and infrastructure submersibles.",
+    "description": "Civilian deep-sea submersible manufacturing orchestrator ontology covering ring-section construction, pressure testing, sea trials, and class certification for research and infrastructure submersibles",
     "displayName": "Watatsumi Submersible Manufacturing Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-watatsumi-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

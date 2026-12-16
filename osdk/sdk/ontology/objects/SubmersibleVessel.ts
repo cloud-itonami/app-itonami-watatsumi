@@ -4,6 +4,8 @@ import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { HullSection } from './HullSection.js';
 import type { SeaTrialRecord } from './SeaTrialRecord.js';
 import type { ClassCertificationBinder } from './ClassCertificationBinder.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,7 +21,8 @@ import type {
 
 export namespace SubmersibleVessel {
   export type PropertyKeys =
-    | 'commissionedAt'
+    | 'canonicalTargetId'
+    | 'constructionPhase'
     | 'createdAt'
     | 'crewCapacity'
     | 'designDepthMeters'
@@ -29,22 +32,33 @@ export namespace SubmersibleVessel {
     | 'governanceStatus'
     | 'hullDesignation'
     | 'isUnmanned'
+    | 'missionClass'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly certificationBinders: ClassCertificationBinder.ObjectSet;
     readonly hullSections: HullSection.ObjectSet;
-    readonly seaTrialRecords: SeaTrialRecord.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly seaTrials: SeaTrialRecord.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CommissionedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly commissionedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConstructionPhase'
+     */
+    readonly constructionPhase: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -102,6 +116,24 @@ export namespace SubmersibleVessel {
     /**
      *   property status: active
      *
+     *   display name: 'MissionClass'
+     */
+    readonly missionClass: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
@@ -141,7 +173,7 @@ export interface SubmersibleVessel extends $ObjectTypeDefinition {
     strictProps: SubmersibleVessel.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SubmersibleVessel';
-    description: 'A civilian deep-sea submersible design record covering research, ROV/AUV, or infrastructure inspection platforms.';
+    description: 'A civilian deep-sea submersible under construction or certification, bounded by design depth and mission class constraints.';
     displayName: 'Submersible Vessel';
     icon: {
       type: 'blueprint';
@@ -150,15 +182,17 @@ export interface SubmersibleVessel extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       certificationBinders: $ObjectMetadata.Link<ClassCertificationBinder, true>;
       hullSections: $ObjectMetadata.Link<HullSection, true>;
-      seaTrialRecords: $ObjectMetadata.Link<SeaTrialRecord, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      seaTrials: $ObjectMetadata.Link<SeaTrialRecord, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -167,9 +201,15 @@ export interface SubmersibleVessel extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CommissionedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      commissionedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConstructionPhase'
+       */
+      constructionPhase: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,6 +264,24 @@ export interface SubmersibleVessel extends $ObjectTypeDefinition {
        *   display name: 'IsUnmanned'
        */
       isUnmanned: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'MissionClass'
+       */
+      missionClass: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

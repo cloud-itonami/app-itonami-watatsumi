@@ -6,74 +6,82 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-watatsumi")
   (:iri-base "https://itonami.cloud/ns/watatsumi-submersible-manufacturing#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :watatsumi-submersible-manufacturing/SubmersibleVessel
     (:extends [:kotoba/Resource])
-    (:implements [:watatsumi-submersible-manufacturing/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :watatsumi-submersible-manufacturing/entityId)
-    (:required [:watatsumi-submersible-manufacturing/entityId :watatsumi-submersible-manufacturing/hullDesignation :watatsumi-submersible-manufacturing/designDepthMeters :watatsumi-submersible-manufacturing/crewCapacity :watatsumi-submersible-manufacturing/isUnmanned :watatsumi-submersible-manufacturing/commissionedAt])
-    (:invariant "A PressureHullAttestation may only be issued when all associated PressureTestRecords for the section have passResult=true.")
-    (:meaning "Lexicon contract governing the structural integrity attestation for a completed pressure hull section."))
+    (:required [:watatsumi-submersible-manufacturing/entityId :watatsumi-submersible-manufacturing/hullDesignation :watatsumi-submersible-manufacturing/designDepthMeters :watatsumi-submersible-manufacturing/missionClass :watatsumi-submersible-manufacturing/crewCapacity :watatsumi-submersible-manufacturing/isUnmanned :watatsumi-submersible-manufacturing/constructionPhase])
+    (:invariant "A hull section may only receive a pressure hull attestation when all associated weld inspections are pass and at least one pressure test rec")
+    (:meaning "Governs the integrity attestation for a completed hull section based on pressure test and weld inspection outcomes."))
 
   (class :watatsumi-submersible-manufacturing/HullSection
     (:extends [:kotoba/Resource])
-    (:implements [:watatsumi-submersible-manufacturing/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :watatsumi-submersible-manufacturing/entityId)
-    (:required [:watatsumi-submersible-manufacturing/entityId :watatsumi-submersible-manufacturing/sectionIndex :watatsumi-submersible-manufacturing/ringDiameterMm :watatsumi-submersible-manufacturing/wallThicknessMm :watatsumi-submersible-manufacturing/fabricationCompleted :watatsumi-submersible-manufacturing/fabricatedAt])
-    (:invariant "A SectionJoiningAttestation requires all associated WeldInspectionRecords to have acceptanceCriteriaMet=true.")
-    (:meaning "Lexicon contract governing the attestation that two adjacent hull sections have been joined to spec."))
+    (:required [:watatsumi-submersible-manufacturing/entityId :watatsumi-submersible-manufacturing/sectionIndex :watatsumi-submersible-manufacturing/ringDiameterMm :watatsumi-submersible-manufacturing/wallThicknessMm :watatsumi-submersible-manufacturing/fabricationTimestamp :watatsumi-submersible-manufacturing/isJoinCompleted])
+    (:invariant "Section joining may only be attested when both adjacent hull sections have completed fabrication and all weld inspections on the joining sea")
+    (:meaning "Governs the joining attestation between adjacent hull sections, verifying alignment and weld integrity."))
 
   (class :watatsumi-submersible-manufacturing/PressureTestRecord
     (:extends [:kotoba/Resource])
-    (:implements [:watatsumi-submersible-manufacturing/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :watatsumi-submersible-manufacturing/entityId)
-    (:required [:watatsumi-submersible-manufacturing/entityId :watatsumi-submersible-manufacturing/testDepthEquivalentM :watatsumi-submersible-manufacturing/holdDurationSeconds :watatsumi-submersible-manufacturing/passResult :watatsumi-submersible-manufacturing/conductedAt])
-    (:invariant "A SystemIntegrationAttestation may only be issued after at least one SeaTrialRecord with allSystemsNominal=true exists for the vessel.")
-    (:meaning "Lexicon contract governing the attestation that propulsion, navigation, and life-support systems are integrated."))
-
-  (class :watatsumi-submersible-manufacturing/WeldInspectionRecord
-    (:extends [:kotoba/Resource])
-    (:implements [:watatsumi-submersible-manufacturing/DomainGovernedArtifact])
-    (:primary-key :watatsumi-submersible-manufacturing/entityId)
-    (:required [:watatsumi-submersible-manufacturing/entityId :watatsumi-submersible-manufacturing/inspectionMethod :watatsumi-submersible-manufacturing/defectCount :watatsumi-submersible-manufacturing/acceptanceCriteriaMet :watatsumi-submersible-manufacturing/inspectedAt])
-    (:invariant "A SilenSubmersibleReview is required before any unmanned vessel (isUnmanned=true) may proceed to sea trial.")
-    (:meaning "Lexicon contract governing the review gate for unmanned ROV/AUV submersible designs."))
+    (:required [:watatsumi-submersible-manufacturing/entityId :watatsumi-submersible-manufacturing/testDepthMeters :watatsumi-submersible-manufacturing/holdDurationSeconds :watatsumi-submersible-manufacturing/maxResidualDeformationMm :watatsumi-submersible-manufacturing/isPass :watatsumi-submersible-manufacturing/testTimestamp])
+    (:invariant "System integration may only be attested when all hull sections are joined, all pressure tests are pass, and the vessel construction phase is")
+    (:meaning "Governs the system integration attestation confirming propulsion, navigation, and life-support subsystems are integrated and functional."))
 
   (class :watatsumi-submersible-manufacturing/SeaTrialRecord
     (:extends [:kotoba/Resource])
-    (:implements [:watatsumi-submersible-manufacturing/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :watatsumi-submersible-manufacturing/entityId)
-    (:required [:watatsumi-submersible-manufacturing/entityId :watatsumi-submersible-manufacturing/trialDepthMeters :watatsumi-submersible-manufacturing/trialDurationHours :watatsumi-submersible-manufacturing/allSystemsNominal :watatsumi-submersible-manufacturing/concludedAt])
-    (:invariant "A MarineEmissionsAudit must be completed before a ClassCertificationBinder may transition to certified status.")
-    (:meaning "Lexicon contract governing the environmental emissions audit for vessel operations."))
+    (:required [:watatsumi-submersible-manufacturing/entityId :watatsumi-submersible-manufacturing/trialDepthMeters :watatsumi-submersible-manufacturing/totalDistanceKm :watatsumi-submersible-manufacturing/acousticEmissionDb :watatsumi-submersible-manufacturing/isPass :watatsumi-submersible-manufacturing/trialTimestamp])
+    (:invariant "A sea trial may only be conducted when system integration is attested and the vessel construction phase is set to trial.")
+    (:meaning "Governs the sea trial attestation confirming open-water performance within civilian acoustic-emission and depth constraints."))
 
   (class :watatsumi-submersible-manufacturing/ClassCertificationBinder
     (:extends [:kotoba/Resource])
-    (:implements [:watatsumi-submersible-manufacturing/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :watatsumi-submersible-manufacturing/entityId)
-    (:required [:watatsumi-submersible-manufacturing/entityId :watatsumi-submersible-manufacturing/binderVersion :watatsumi-submersible-manufacturing/certificationStatus :watatsumi-submersible-manufacturing/totalAttestations :watatsumi-submersible-manufacturing/issuedAt])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "The consolidated certification binder aggregating attestations, test records, and inspection results for a submersible class approval."))
+    (:required [:watatsumi-submersible-manufacturing/entityId :watatsumi-submersible-manufacturing/binderStatus :watatsumi-submersible-manufacturing/requiredAttestations :watatsumi-submersible-manufacturing/completedAttestations :watatsumi-submersible-manufacturing/certificationTimestamp])
+    (:invariant "Class certification may only be issued when all hull sections are joined, all pressure tests are pass, all sea trials are pass, and no const")
+    (:meaning "Governs the final review gate before class certification, ensuring all attestations and trial records are complete and within constitutional"))
 
-  (relation :watatsumi-submersible-manufacturing/vesselContainsSection
+  (class :watatsumi-submersible-manufacturing/WeldInspectionRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :watatsumi-submersible-manufacturing/entityId)
+    (:required [:watatsumi-submersible-manufacturing/entityId :watatsumi-submersible-manufacturing/inspectionMethod :watatsumi-submersible-manufacturing/defectCount :watatsumi-submersible-manufacturing/isPass :watatsumi-submersible-manufacturing/inspectionTimestamp])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A recorded non-destructive or destructive weld inspection event on a hull section joint."))
+
+  (relation :watatsumi-submersible-manufacturing/vesselContainsHullSection
     (:from :watatsumi-submersible-manufacturing/SubmersibleVessel)
     (:to :watatsumi-submersible-manufacturing/HullSection)
     (:foreign-key :watatsumi-submersible-manufacturing/entityId))
 
-  (relation :watatsumi-submersible-manufacturing/sectionTestedByPressureRecord
+  (relation :watatsumi-submersible-manufacturing/hullSectionHasPressureTest
     (:from :watatsumi-submersible-manufacturing/HullSection)
     (:to :watatsumi-submersible-manufacturing/PressureTestRecord)
     (:foreign-key :watatsumi-submersible-manufacturing/entityId))
 
-  (relation :watatsumi-submersible-manufacturing/sectionInspectedByWeldRecord
+  (relation :watatsumi-submersible-manufacturing/hullSectionHasWeldInspection
     (:from :watatsumi-submersible-manufacturing/HullSection)
     (:to :watatsumi-submersible-manufacturing/WeldInspectionRecord)
     (:foreign-key :watatsumi-submersible-manufacturing/entityId))
 
-  (relation :watatsumi-submersible-manufacturing/vesselTrialedBySeaRecord
+  (relation :watatsumi-submersible-manufacturing/vesselUndergoesSeaTrial
     (:from :watatsumi-submersible-manufacturing/SubmersibleVessel)
     (:to :watatsumi-submersible-manufacturing/SeaTrialRecord)
     (:foreign-key :watatsumi-submersible-manufacturing/entityId))
@@ -83,34 +91,46 @@
     (:to :watatsumi-submersible-manufacturing/ClassCertificationBinder)
     (:foreign-key :watatsumi-submersible-manufacturing/entityId))
 
+  (cross-relation :watatsumi-submersible-manufacturing/watatsumiSubmersibleManufacturingToRepositoryAnchor
+    (:from :watatsumi-submersible-manufacturing/SubmersibleVessel)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :watatsumi-submersible-manufacturing/repositoryAnchorId))
+
+  (cross-relation :watatsumi-submersible-manufacturing/watatsumiSubmersibleManufacturingToCanonicalParent
+    (:from :watatsumi-submersible-manufacturing/SubmersibleVessel)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :watatsumi-submersible-manufacturing/canonicalTargetId))
+
   (action :watatsumi-submersible-manufacturing/initiate-hull-ring-fabrication
     (:target :watatsumi-submersible-manufacturing/HullSection)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Creates a new hull section record and transitions fabrication state to in-progress."))
+    (:meaning "Creates a new hull section record and initiates the ring fabrication state machine for a given vessel."))
 
   (action :watatsumi-submersible-manufacturing/record-pressure-test-result
     (:target :watatsumi-submersible-manufacturing/PressureTestRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Logs a completed pressure test event with depth, hold duration, and pass/fail outcome."))
+    (:meaning "Logs the outcome of a hyperbaric pressure test against a hull section, recording depth, hold duration, and pass/fail status."))
 
   (action :watatsumi-submersible-manufacturing/log-weld-inspection-findings
     (:target :watatsumi-submersible-manufacturing/WeldInspectionRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Records NDT or destructive inspection results including defect count and acceptance criteria evaluation."))
+    (:meaning "Records non-destructive or destructive inspection findings on a hull section weld joint."))
 
   (action :watatsumi-submersible-manufacturing/conduct-sea-trial
     (:target :watatsumi-submersible-manufacturing/SeaTrialRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Initiates and tracks an in-water sea trial event for a submersible vessel."))
+    (:meaning "Initiates and records a sea trial event for a submersible vessel, capturing depth, distance, and acoustic emission data."))
 
   (action :watatsumi-submersible-manufacturing/issue-class-certification
     (:target :watatsumi-submersible-manufacturing/ClassCertificationBinder)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Finalises and issues the certification binder for a submersible vessel class approval."))
+    (:meaning "Finalizes the certification binder and issues class certification when all required attestations are complete."))
 
 )

@@ -17,35 +17,50 @@ import type {
 
 export namespace ClassCertificationBinder {
   export type PropertyKeys =
-    | 'binderVersion'
-    | 'certificationStatus'
+    | 'binderStatus'
+    | 'canonicalTargetId'
+    | 'certificationTimestamp'
+    | 'completedAttestations'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'issuedAt'
-    | 'totalAttestations'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'requiredAttestations'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly certifiedVessel: $SingleLinkAccessor<SubmersibleVessel>;
+    readonly parentVessel: $SingleLinkAccessor<SubmersibleVessel>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BinderVersion'
+     *   display name: 'BinderStatus'
      */
-    readonly binderVersion: $PropType['string'] | undefined;
+    readonly binderStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CertificationStatus'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly certificationStatus: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CertificationTimestamp'
+     */
+    readonly certificationTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CompletedAttestations'
+     */
+    readonly completedAttestations: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +94,21 @@ export namespace ClassCertificationBinder {
     /**
      *   property status: active
      *
-     *   display name: 'IssuedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly issuedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalAttestations'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly totalAttestations: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RequiredAttestations'
+     */
+    readonly requiredAttestations: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface ClassCertificationBinder extends $ObjectTypeDefinition {
     strictProps: ClassCertificationBinder.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ClassCertificationBinder';
-    description: 'The consolidated certification binder aggregating attestations, test records, and inspection results for a submersible class approval.';
+    description: 'The certification binder aggregating all attestations required for class certification of a submersible vessel.';
     displayName: 'Class Certification Binder';
     icon: {
       type: 'blueprint';
@@ -139,13 +160,13 @@ export interface ClassCertificationBinder extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      certifiedVessel: $ObjectMetadata.Link<SubmersibleVessel, false>;
+      parentVessel: $ObjectMetadata.Link<SubmersibleVessel, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,15 +175,27 @@ export interface ClassCertificationBinder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BinderVersion'
+       *   display name: 'BinderStatus'
        */
-      binderVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      binderStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CertificationStatus'
+       *   display name: 'CanonicalTargetId'
        */
-      certificationStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CertificationTimestamp'
+       */
+      certificationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CompletedAttestations'
+       */
+      completedAttestations: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +229,21 @@ export interface ClassCertificationBinder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IssuedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      issuedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalAttestations'
+       *   display name: 'RepositoryAnchorId'
        */
-      totalAttestations: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RequiredAttestations'
+       */
+      requiredAttestations: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

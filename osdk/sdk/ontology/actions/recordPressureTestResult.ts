@@ -11,11 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordPressureTestResult {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    conductedAt: {
-      displayName: 'ConductedAt';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -53,17 +53,41 @@ export namespace recordPressureTestResult {
       nullable: false;
       type: 'integer';
     };
-    passResult: {
-      displayName: 'PassResult';
+    isPass: {
+      displayName: 'IsPass';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'boolean';
     };
-    testDepthEquivalentM: {
-      displayName: 'TestDepthEquivalentM';
+    maxResidualDeformationMm: {
+      displayName: 'MaxResidualDeformationMm';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    testDepthMeters: {
+      displayName: 'TestDepthMeters';
       multiplicity: false;
       nullable: false;
       type: 'integer';
+    };
+    testTimestamp: {
+      displayName: 'TestTimestamp';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,10 +104,10 @@ export namespace recordPressureTestResult {
   };
 
   /**
-   * Logs a completed pressure test event with depth, hold duration, and pass/fail outcome.
+   * Logs the outcome of a hyperbaric pressure test against a hull section, recording depth, hold duration, and pass/fail status.
    */
   export interface Params {
-    readonly conductedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -97,9 +121,17 @@ export namespace recordPressureTestResult {
 
     readonly holdDurationSeconds: ActionParam.PrimitiveType<'integer'>;
 
-    readonly passResult: ActionParam.PrimitiveType<'boolean'>;
+    readonly isPass?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly testDepthEquivalentM: ActionParam.PrimitiveType<'integer'>;
+    readonly maxResidualDeformationMm: ActionParam.PrimitiveType<'double'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly testDepthMeters: ActionParam.PrimitiveType<'integer'>;
+
+    readonly testTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace recordPressureTestResult {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Logs a completed pressure test event with depth, hold duration, and pass/fail outcome.
+     * Logs the outcome of a hyperbaric pressure test against a hull section, recording depth, hold duration, and pass/fail status.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordPressureTestResult.Params,
@@ -124,28 +156,32 @@ export namespace recordPressureTestResult {
 }
 
 /**
- * Logs a completed pressure test event with depth, hold duration, and pass/fail outcome.
+ * Logs the outcome of a hyperbaric pressure test against a hull section, recording depth, hold duration, and pass/fail status.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [conductedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"integer">} holdDurationSeconds
- * @param {ActionParam.PrimitiveType<"boolean">} passResult
- * @param {ActionParam.PrimitiveType<"integer">} testDepthEquivalentM
+ * @param {ActionParam.PrimitiveType<"boolean">} [isPass]
+ * @param {ActionParam.PrimitiveType<"double">} maxResidualDeformationMm
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} testDepthMeters
+ * @param {ActionParam.PrimitiveType<"timestamp">} [testTimestamp]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface recordPressureTestResult extends ActionDefinition<recordPressureTestResult.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordPressureTestResult';
-    description: 'Logs a completed pressure test event with depth, hold duration, and pass/fail outcome.';
+    description: 'Logs the outcome of a hyperbaric pressure test against a hull section, recording depth, hold duration, and pass/fail status.';
     displayName: 'Record Pressure Test Result';
     modifiedEntities: {
       PressureTestRecord: {

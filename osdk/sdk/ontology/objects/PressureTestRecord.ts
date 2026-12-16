@@ -17,29 +17,33 @@ import type {
 
 export namespace PressureTestRecord {
   export type PropertyKeys =
-    | 'conductedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'holdDurationSeconds'
-    | 'passResult'
-    | 'testDepthEquivalentM'
+    | 'isPass'
+    | 'maxResidualDeformationMm'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'testDepthMeters'
+    | 'testTimestamp'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly testedSection: $SingleLinkAccessor<HullSection>;
+    readonly parentSection: $SingleLinkAccessor<HullSection>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConductedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly conductedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +83,39 @@ export namespace PressureTestRecord {
     /**
      *   property status: active
      *
-     *   display name: 'PassResult'
+     *   display name: 'IsPass'
      */
-    readonly passResult: $PropType['boolean'] | undefined;
+    readonly isPass: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TestDepthEquivalentM'
+     *   display name: 'MaxResidualDeformationMm'
      */
-    readonly testDepthEquivalentM: $PropType['integer'] | undefined;
+    readonly maxResidualDeformationMm: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TestDepthMeters'
+     */
+    readonly testDepthMeters: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TestTimestamp'
+     */
+    readonly testTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +158,7 @@ export interface PressureTestRecord extends $ObjectTypeDefinition {
     strictProps: PressureTestRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PressureTestRecord';
-    description: 'A recorded hydrostatic or proof pressure test event for a hull section or assembled vessel.';
+    description: 'A recorded hyperbaric pressure test event validating hull integrity at or above design depth.';
     displayName: 'Pressure Test Record';
     icon: {
       type: 'blueprint';
@@ -139,13 +167,13 @@ export interface PressureTestRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      testedSection: $ObjectMetadata.Link<HullSection, false>;
+      parentSection: $ObjectMetadata.Link<HullSection, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,9 +182,9 @@ export interface PressureTestRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ConductedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      conductedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +224,39 @@ export interface PressureTestRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PassResult'
+       *   display name: 'IsPass'
        */
-      passResult: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isPass: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TestDepthEquivalentM'
+       *   display name: 'MaxResidualDeformationMm'
        */
-      testDepthEquivalentM: $PropertyDef<'integer', 'nullable', 'single'>;
+      maxResidualDeformationMm: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TestDepthMeters'
+       */
+      testDepthMeters: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TestTimestamp'
+       */
+      testTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
